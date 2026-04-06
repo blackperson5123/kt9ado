@@ -1,0 +1,52 @@
+@model IEnumerable<kt9ado.Models.ViewModels.UserListViewModel>
+    @{
+    ViewData["Title"] = "Список пользователей";
+    Layout = "_LayoutAdmin";
+    }
+
+    <!-- ВЫВОД ОШИБОК -->
+    @if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+    <p>
+        <a asp-action="CreateUser" class="btn btn-primary">Добавить пользователя</a>
+    </p>
+    <p>
+        <a asp-action="CreateUser" class="btn btn-primary">Добавить пользователя</a>
+    </p>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Роль</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Email</td>
+                <td>@item.Role</td>
+                <td>
+                    <a asp-action="EditUser" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Редактировать</a>
+
+                    @* Скрываем кнопку удаления, если Email текущего пользователя совпадает с Email в строке таблицы *@
+                    @if (item.Email != User.Identity.Name)
+    {
+                    <a asp-action="DeleteUser" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Удалить</a>
+    }
+    else
+    {
+                    <span class="badge bg-secondary">Это вы</span>
+    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>

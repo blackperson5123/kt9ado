@@ -1,0 +1,36 @@
+@model kt9ado.Models.ViewModels.CreateEditUserViewModel
+@{
+    ViewData["Title"] = "Добавление пользователя";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="CreateUser" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Role" class="form-label"></label>
+                <select asp-for="Role" asp-items="@(new SelectList(ViewData["Roles"] as List<string>))" class="form-control">
+                    <option value="">-- Выберите роль --</option>
+                </select>
+                <span asp-validation-for="Role" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">Создать</button>
+            <a asp-action="Users" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
